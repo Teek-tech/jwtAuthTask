@@ -1,0 +1,58 @@
+# Visual Studio / VS Code / Rider
+.vs/
+.vscode/
+.idea/
+
+# Build outputs
+bin/
+obj/
+out/
+publish/
+
+# Runtime / temporary
+*.log
+logs/
+*.tmp
+*.temp
+*.pid
+*.seed
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet / package artifacts
+*.nupkg
+packages/
+.project.assets.json
+.nuget/
+
+# Test results / coverage
+TestResults/
+*.trx
+coverage/
+coverage.opencover.xml
+
+# Databases
+*.db
+*.sqlite
+auth.db
+jwtAuth.db
+
+# Local configuration & secrets (do not commit secrets)
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+secrets.*
+
+# IDE / editor user files
+*.user
+*.suo
+*.userprefs
+
+# Ignore published web artifacts
+wwwroot/
+wwwroot/**

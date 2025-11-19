@@ -1,0 +1,96 @@
+### JWT Auth API Test Requests
+### Base URL
+@baseUrl = http://localhost:5047
+@email = test@example.com
+@password = SecurePassword123!
+
+### Variables to store tokens (will be set manually after login)
+@accessToken = 
+@refreshToken = 
+
+###############################################
+### 1. Register a New User
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}",
+  "firstName": "John",
+  "lastName": "Doe"
+}
+
+###############################################
+### 2. Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+# After running this, copy the accessToken and refreshToken 
+# to the variables at the top of this file
+
+###############################################
+### 3. Refresh Token
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+###############################################
+### 4. Logout
+POST {{baseUrl}}/api/auth/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+###############################################
+### 5. Get Current User (Protected Endpoint)
+GET {{baseUrl}}/api/user
+Authorization: Bearer {{accessToken}}
+
+# This endpoint requires a valid access token
+# Copy the accessToken from the login response to the variable at the top
+
+###############################################
+### 6. Get Current User Without Token (should fail with 401)
+GET {{baseUrl}}/api/user
+
+
+###############################################
+### Additional Test Cases
+
+### Register with different user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "AnotherPassword456!",
+  "firstName": "Jane",
+  "lastName": "Smith"
+}
+
+### Login with wrong password (should fail)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "WrongPassword"
+}
+
+### Refresh with invalid token (should fail)
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "invalid-token-here"
+}

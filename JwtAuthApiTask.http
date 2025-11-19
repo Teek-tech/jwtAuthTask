@@ -1,0 +1,6 @@
+@JwtAuthApiTask_HostAddress = http://localhost:5047
+
+GET {{JwtAuthApiTask_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
